@@ -116,27 +116,46 @@ def DFS_three_state_Technique_safe_state(graph):
     # 1 - > currently visiting == cur_recrusive path 
     # 2 - > safe node
     
+    #  here in the question --> True means it is a safe node 
+    #  False means the cur_node is having some cycle --> so the cur_node cann't be a safe node 
+    
     
     n = len(graph)
     result = []
     def dfs(node):
         
-        if safe_state[node] == 1:
-            return False #  --> cur_node in the recrusive path means the cycle exists right 
+        if safe_state[node] == 1:       #cur_node in the recrusive path means the cycle exists right 
+            return False            #  --> in the cycle .. then cur_node can't be a safe node -> so return the False 
         
         if safe_state[node] == 2:
-            return True   # --> not a cycle , cur_node is safe node
+            return True   # --> not a cycle , cur_node is safe node --> if a node is safe --> we return True node 
         
-        safe_state[node] = 1
+        safe_state[node] = 1        # make the cur_node to '1' -> which tell us cur_node is currently in the recrusive stack 
         
-        for neighbours in graph[node]:
-            if  not dfs(neighbours):
-                return False  
-        safe_state[node] = 2
-        return True
+        for neighbours in graph[node]:      # here a node is safe -> when all it's neighbours are safe --> then only we called its as safe node 
+            
+            if  not dfs(neighbours):            # if dfs() function return True --> the cur_node is safe node 
+                return False                        # dfs function return False --> the cur_node is not safe node so we will return false 
+                                                # if any of the neighbour return False --> then the cur_node is also False --> False means it isn't a safe node.
+                                                
+        safe_state[node] = 2        # after processing all the neighbour's --> if node & neighbours are True --> mark that cur_node as 2 --> i.e it is a safe node 
+        
+        
+        return True     # atlast return True --> we found some safe nodes in the given graph 
     
     for node in range(n):
-        if  dfs(node):
+        if  dfs(node):          # dfs return True means we found some safe nodes ---> True --> return those cur_node and its neighbours if they are safe nodes 
             result.append(node)
     return result
 print(DFS_three_state_Technique_safe_state(graph=[[1,2],[2,3],[5],[0],[5],[],[]]))
+
+
+# Algorithm:
+
+# If we revisit a node with state 1, we've found a cycle.
+# If we reach a node with state 2, it's already known safe.
+# Mark current node as 1.
+# Check all neighbours.
+# If any neighbour is unsafe (False), current node is unsafe.
+# If all neighbours are safe, mark current node as 2.
+# Return True.
