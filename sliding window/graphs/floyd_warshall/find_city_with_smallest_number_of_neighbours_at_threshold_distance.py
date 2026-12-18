@@ -1,22 +1,24 @@
 
 # 
 # 
-# 
-# 
-# 
-# 
-# 
+# this question is solved using the floyd_warshall technique
+
+#   -> in the question they where 
+# Look at the wording:
+
+# "Find the shortest distance between cities and count how many cities (smallest cities to src ) are reachable within a threshold."
+
+# This tells us:
+# - We need shortest paths.
+# - We need distances between every pair of vertices.
+# - We have a relatively small graph (n is at most 100).
+
+# This is a perfect use case for Floyd-Warshall.
 # 
 
-
+#  (directed/un-directed) , +ve/-ve weights , shortest path , no cycle , inplace modification --> floyd warshall algo 
 # 
 # 
-# 
-# 
-# 
-# 
-# 
-
 
 
 def find_city_with_smallest_number_of_neighbours_at_threshold_frequency(n,edges,threshold):
@@ -83,3 +85,4 @@ edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]]
 threshold = 4
     
 print(find_city_with_smallest_number_of_neighbours_at_threshold_frequency(n,edges,threshold))   # 3 
+
